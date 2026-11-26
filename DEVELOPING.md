@@ -92,7 +92,9 @@ and the in-page anchor links (`#services`, `#fleet`, `#about`, `#contact`)
 behave normally. Keep it that way.
 
 If you add a route and deploy to Netlify, the catch-all redirect in
-`netlify.toml` already serves `index.html` for unknown paths.
+`netlify.toml` already serves `index.html` for unknown paths. On Cloudflare,
+`wrangler.jsonc` sets `assets.not_found_handling` to
+`single-page-application`, which serves the same fallback.
 
 ### Styling
 

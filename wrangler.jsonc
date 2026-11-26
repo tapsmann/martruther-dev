@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "martruther-dev",
+  "compatibility_date": "2026-11-26",
+  // Static SPA: no Worker entrypoint. Wrangler uploads build/client/ and
+  // serves index.html for unknown paths so the client-side routes work.
+  "assets": {
+    "directory": "./build/client",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

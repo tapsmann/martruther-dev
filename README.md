@@ -58,6 +58,12 @@ are required.
 `netlify.toml` is included and configured for Netlify. It publishes
 `build/client` and falls back to `index.html` so deep links keep working.
 
+Cloudflare Workers Builds are configured by `wrangler.jsonc`: it publishes
+`build/client` as static assets and serves `index.html` for unknown paths.
+Use `pnpm run build` as the build command and `pnpm exec wrangler deploy` as the
+deploy command, with the root directory set to `/`. `wrangler` is a dev
+dependency so the deploy command never has to install it at build time.
+
 If you serve the site from a subdirectory, set `basename` in
 `react-router.config.ts` to match.
 
